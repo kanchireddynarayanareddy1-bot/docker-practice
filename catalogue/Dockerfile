@@ -20,6 +20,11 @@ FROM node:24.20.0-alpine3.24
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
 WORKDIR /opt/app
 COPY --from=build /opt/app /opt/app
+EXPOSE 8080
+LABEL maintainer="Narayana Reddy" \
+      application="Roboshop" \
+      component="catalogue" \
+      environment="dev"
 #COPY --from=build --chown=roboshop:roboshop /opt/app /opt/app 
 RUN chown -R roboshop:roboshop /opt/app
 USER roboshop

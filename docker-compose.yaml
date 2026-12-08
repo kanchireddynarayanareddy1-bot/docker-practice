@@ -50,7 +50,7 @@ services:
     build:
       context: ./shipping
       dockerfile: Dockerfile
-    image: narayanareddy2026/ shipping:v1
+    image: narayanareddy2026/shipping:v1
     container_name: shipping
     depends_on:
       - mysql 
@@ -67,7 +67,7 @@ services:
     build:
       context: ./payment
       dockerfile: Dockerfile
-    image: payment:v1
+    image: narayanareddy2026/payment:v1
     container_name: payment
     depends_on:
       - rabbitmq

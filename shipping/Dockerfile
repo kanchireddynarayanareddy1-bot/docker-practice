@@ -16,7 +16,7 @@ RUN mvn clean package
 RUN mv target/shipping-1.0.jar shipping.jar
 
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:21-jre-alpine
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
 WORKDIR /opt/server 
 COPY --from=builder /opt/server/shipping.jar /opt/server/shipping.jar
